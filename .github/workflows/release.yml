@@ -38,16 +38,28 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Publish to npm
+        id: npm
         run: |
-          if npm view "${{ steps.meta.outputs.name }}@${{ steps.meta.outputs.version }}" version >/dev/null 2>&1; then
-            echo "Already on npm, skipping."
-          else
+          name="${{ steps.meta.outputs.name }}"
+          version="${{ steps.meta.outputs.version }}"
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already on npm."
+            echo "published=yes" >> "$GITHUB_OUTPUT"
+          elif npm view "$name" name >/dev/null 2>&1; then
             npm publish --access public
+            echo "published=yes" >> "$GITHUB_OUTPUT"
+          else
+            # Trusted publishing can only be set up for a package that exists,
+            # so the very first version is published by a maintainer.
+            echo "::warning title=release::$name is not on npm yet. Publish the first version by hand (npm publish --access public), add this workflow as its trusted publisher on npmjs.com, then run this workflow again."
+            echo "published=no" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - if: steps.npm.outputs.published == 'yes'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
 
       - name: Download and verify mcp-publisher
+        if: steps.npm.outputs.published == 'yes'
         run: |
           set -euo pipefail
           archive="mcp-publisher_linux_amd64.tar.gz"
@@ -63,6 +75,7 @@ jobs:
           rm -f "$archive" "$archive.sigstore.json"
 
       - name: Publish to the MCP Registry
+        if: steps.npm.outputs.published == 'yes'
         run: |
           v="${{ steps.meta.outputs.version }}"
           found=$(curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.aijacob/baseload" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);const hit=(j.servers||[]).some(x=>(x.server||x).version==='$v');console.log(hit?'yes':'no')})" || echo no)
