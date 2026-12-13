@@ -383,15 +383,16 @@ export function locateProject(cwd) {
   const abs = path.resolve(cwd);
   const top = gitTry(abs, ['rev-parse', '--show-toplevel']);
   if (!top) return { root: abs, from: '', isGit: false };
+  // Ask git for the subfolder instead of comparing paths: on Windows the
+  // same folder can be spelled two ways (C:\Users\RUNNER~1 and
+  // C:/Users/runneradmin), and on macOS /var is /private/var.
+  const prefix = gitTry(abs, ['rev-parse', '--show-prefix']);
   let root = path.resolve(top);
-  let here = abs;
   try {
-    root = fs.realpathSync(root);
-    here = fs.realpathSync(abs);
+    root = fs.realpathSync.native(root);
   } catch {
-    /* keep unresolved paths */
+    /* keep what git said */
   }
-  const rel = toPosix(path.relative(root, here));
-  if (rel.startsWith('..') || path.isAbsolute(rel)) return { root: abs, from: '', isGit: false };
-  return { root, from: rel, isGit: true };
+  const from = (prefix || '').replace(/\\/g, '/').replace(/\/+$/, '');
+  return { root, from, isGit: true };
 }

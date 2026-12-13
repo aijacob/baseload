@@ -9,7 +9,7 @@ export const FIXTURE = path.join(ROOT, 'test', 'fixtures', 'full');
 export const BIN = path.join(ROOT, 'bin', 'baseload.js');
 
 export function tmpDir(prefix = 'baseload-') {
-  return fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
+  return fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
 }
 
 export function write(dir, files) {

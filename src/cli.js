@@ -129,7 +129,7 @@ export function run(argv, io = {}) {
     // Without one, the root is the git repository around the current
     // directory and the agent is assumed to start where you are.
     const project = dirArg
-      ? { root: fs.realpathSync(startCwd), from: '', isGit: locateProject(startCwd).isGit }
+      ? { root: fs.realpathSync.native(startCwd), from: '', isGit: locateProject(startCwd).isGit }
       : locateProject(startCwd);
     const common = {
       root: project.root,

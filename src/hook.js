@@ -3,6 +3,7 @@
 // on: a budget is broken, the edited file has a problem, or the session has
 // added a lot to what loads at every start. Otherwise it stays silent.
 
+import fs from 'node:fs';
 import path from 'node:path';
 import { locateProject, gitTry } from './fs.js';
 import { analyze, compare } from './run.js';
@@ -29,7 +30,12 @@ export function hookMessage(input, env = process.env) {
   if (!file || typeof file !== 'string') return null;
   const cwd = (input && input.cwd) || process.cwd();
   const project = locateProject(cwd);
-  const abs = path.resolve(cwd, file);
+  let abs = path.resolve(cwd, file);
+  try {
+    abs = fs.realpathSync.native(abs);
+  } catch {
+    /* a file that is gone keeps its given path */
+  }
   const rel = path.relative(project.root, abs).split(path.sep).join('/');
   if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
 
