@@ -56,3 +56,10 @@ node -e "process.stdout.write(JSON.stringify({hook_event_name:'PostToolUse',tool
 - Keep changes focused and covered by tests.
 - Run `npm test` on your platform before opening the PR. CI runs Ubuntu, Windows and macOS on Node 20 and 22.
 - This repository measures its own pull requests with its own Action.
+
+## Releasing
+
+1. Bump `version` in `package.json`, `server.json` (both places) and `.claude-plugin/plugin.json`, add a `CHANGELOG.md` entry, and merge through a pull request.
+2. Publish a GitHub release tagged `vX.Y.Z`. The release workflow runs the tests and stages the version on npm through trusted publishing.
+3. Approve the staged version with 2FA: `npm stage list`, then `npm stage approve <id>`, or the Staged Packages page on npmjs.com.
+4. Run the release workflow again (Actions, release, Run workflow). It sees the version on npm and publishes it to the MCP Registry.

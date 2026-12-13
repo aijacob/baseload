@@ -1,8 +1,9 @@
 name: release
 
-# Publishes a tagged version to npm (trusted publishing, no token) and to
-# the MCP Registry (GitHub OIDC, no token). Either step is skipped when that
-# version is already there, so the workflow can be rerun safely.
+# Stages a tagged version on npm (trusted publishing, no token) for a
+# maintainer to approve with 2FA, and publishes versions that are live on npm
+# to the MCP Registry (GitHub OIDC, no token). Each step is skipped when its
+# work is already done, so the workflow can be rerun safely.
 on:
   push:
     tags: ['v*']
@@ -46,8 +47,12 @@ jobs:
             echo "$name@$version is already on npm."
             echo "published=yes" >> "$GITHUB_OUTPUT"
           elif npm view "$name" name >/dev/null 2>&1; then
-            npm publish --access public
-            echo "published=yes" >> "$GITHUB_OUTPUT"
+            # Trusted publishing stages the release. A maintainer approves it
+            # with 2FA (npm stage approve, or Staged Packages on npmjs.com),
+            # then reruns this workflow to publish it to the MCP Registry.
+            npm stage publish --access public
+            echo "::notice title=release::$name@$version is staged on npm. Approve it with 2FA (npm stage list, npm stage approve <id>), then run this workflow again to publish it to the MCP Registry."
+            echo "published=staged" >> "$GITHUB_OUTPUT"
           else
             # Trusted publishing can only be set up for a package that exists,
             # so the very first version is published by a maintainer.
