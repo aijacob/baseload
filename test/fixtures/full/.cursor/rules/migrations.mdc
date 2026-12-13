@@ -1,0 +1,6 @@
+---
+description: How to write and review database migrations for the API package
+alwaysApply: false
+---
+
+Use Drizzle migrations. Never edit a migration that has shipped. Add a down migration for every up.

@@ -1,0 +1,6 @@
+---
+description: Core project rules
+alwaysApply: true
+---
+
+Use pnpm, never npm or yarn. Keep pull requests under four hundred changed lines.

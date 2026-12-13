@@ -1,0 +1,51 @@
+name: Wrong count
+description: baseload counted a file that is not loaded, missed one that is, or put it in the wrong column.
+labels: [load-model]
+body:
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent?
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - GitHub Copilot
+        - A custom agent
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - A file is counted as always loaded but loads on demand
+        - A file is counted as on demand but is always loaded
+        - A file that loads is missing from the report
+        - A file that never loads is in the report
+        - The token count looks far off
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The file and its frontmatter
+      description: The path, and the frontmatter block if it has one. Remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Documentation that describes the real behaviour
+      placeholder: https://
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `baseload --all` for that agent (optional)
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: baseload version
+      placeholder: "0.1.0"

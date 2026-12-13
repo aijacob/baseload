@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: CLI smoke test
+        run: |
+          node bin/baseload.js --version
+          node bin/baseload.js test/fixtures/full
+          node bin/baseload.js check test/fixtures/full --agent codex --budget 5000
+      - name: Check must fail when over budget
+        shell: bash
+        run: |
+          if node bin/baseload.js check test/fixtures/full --agent codex --budget 10; then
+            echo "expected exit 1" && exit 1
+          fi
+      - name: Hook smoke test (must stay silent and exit 0)
+        shell: bash
+        run: |
+          out=$(node -e "process.stdout.write(JSON.stringify({hook_event_name:'PostToolUse',tool_name:'Edit',cwd:process.cwd(),tool_input:{file_path:'README.md'}}))" | node hooks/post-edit.mjs)
+          test -z "$out"

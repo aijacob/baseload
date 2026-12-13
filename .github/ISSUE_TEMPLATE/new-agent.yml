@@ -1,0 +1,24 @@
+name: Support another tool
+description: Ask for a built-in load model for an agent or editor.
+labels: [new-agent]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Which files it loads, and when
+      description: Always loaded, loaded on demand, and the frontmatter or setting that decides.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the tool's documentation
+      placeholder: https://
+    validations:
+      required: true

@@ -1,0 +1,39 @@
+name: 'baseload: agent context budget'
+description: 'Comments on pull requests with the tokens they add to what coding agents load at session start, and fails when over budget.'
+author: 'Athul Iyju Jacob'
+branding:
+  icon: 'battery-charging'
+  color: 'yellow'
+inputs:
+  budget:
+    description: 'Token budget for every agent. Overrides the budgets in .baseload.json.'
+    required: false
+    default: ''
+  max-increase:
+    description: 'Fail when a pull request adds more than this many always-loaded tokens for any agent. Overrides maxIncrease in .baseload.json.'
+    required: false
+    default: ''
+  comment:
+    description: '"on-change" comments when the numbers move or the check fails, "always" comments every time, "never" writes only the job summary.'
+    required: false
+    default: 'on-change'
+  mode:
+    description: '"strict" fails the check, "warn" only reports.'
+    required: false
+    default: 'strict'
+  working-directory:
+    description: 'Directory to measure, relative to the repository root.'
+    required: false
+    default: '.'
+  github-token:
+    description: 'Token used to post the pull request comment. Needs pull-requests: write.'
+    required: false
+    default: ${{ github.token }}
+outputs:
+  ok:
+    description: '"true" when every budget holds and no error was found.'
+  tokens:
+    description: 'JSON object of always-loaded tokens per agent, for example {"claude-code":3412}.'
+runs:
+  using: 'node24'
+  main: 'action/index.js'

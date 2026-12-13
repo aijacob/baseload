@@ -1,0 +1,18 @@
+{
+  "description": "baseload: tell Claude when an edit pushes always-loaded context over budget",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/post-edit.mjs"],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aijacob/baseload",
+  "title": "baseload",
+  "description": "Measure and budget the tokens coding agents load before the first prompt.",
+  "repository": {
+    "url": "https://github.com/aijacob/baseload",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/aijacob/baseload#mcp-server",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@aijacob/baseload",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "aijacob-baseload",
+  "description": "baseload: know what every agent session costs before you type a word.",
+  "owner": {
+    "name": "Athul Iyju Jacob",
+    "url": "https://github.com/aijacob"
+  },
+  "plugins": [
+    {
+      "name": "baseload",
+      "source": "./",
+      "description": "Measures the tokens loaded at session start and tells Claude when an edit to CLAUDE.md, rules or skills pushes them over budget."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+---
+description: React component rules
+globs: packages/web/**/*.{ts,tsx}, packages/ui/**
+alwaysApply: false
+---
+
+Use function components and hooks. Co-locate styles next to the component.

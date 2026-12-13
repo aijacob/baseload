@@ -1,0 +1,14 @@
+{
+  "name": "baseload",
+  "displayName": "baseload",
+  "version": "0.1.0",
+  "description": "Keeps the tokens Claude Code loads before your first prompt within budget: a skill for trimming CLAUDE.md, rules and skill descriptions, and a hook that speaks up when an edit pushes them over.",
+  "author": {
+    "name": "Athul Iyju Jacob",
+    "url": "https://github.com/aijacob"
+  },
+  "homepage": "https://github.com/aijacob/baseload",
+  "repository": "https://github.com/aijacob/baseload",
+  "license": "MIT",
+  "keywords": ["context", "tokens", "claude-md", "agents-md", "budget", "baseload"]
+}

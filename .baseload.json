@@ -1,0 +1,4 @@
+{
+  "$schema": "https://raw.githubusercontent.com/aijacob/baseload/main/schema/baseload.schema.json",
+  "ignore": ["test/fixtures/"]
+}

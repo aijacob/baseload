@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/aijacob/baseload/main/schema/baseload.schema.json",
+  "title": "baseload settings",
+  "description": "Settings for baseload, read from .baseload.json in the project root.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "budget": {
+      "description": "Most tokens an agent may load before the first prompt. A number applies to every agent. An object sets one budget per agent id, with \"*\" as the default.",
+      "oneOf": [
+        { "type": "integer", "minimum": 1 },
+        {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 },
+          "examples": [{ "claude-code": 4000, "codex": 3000, "*": 5000 }]
+        }
+      ]
+    },
+    "maxIncrease": {
+      "description": "Most always-loaded tokens one change may add for any agent. Used by `baseload diff` and the GitHub Action.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "agents": {
+      "description": "Report on these agents only. Without it, baseload reports every agent whose own files exist in the project.",
+      "type": "array",
+      "items": { "type": "string", "examples": ["claude-code", "codex", "cursor", "copilot"] },
+      "minItems": 1
+    },
+    "ignore": {
+      "description": "Globs for files to leave out, for example fixtures and templates that are not real instruction files.",
+      "type": "array",
+      "items": { "type": "string" },
+      "examples": [["test/fixtures/", "templates/**", "CLAUDE.local.md"]]
+    },
+    "tokenScale": {
+      "description": "Multiply every estimate by this number, to match a model whose tokenizer counts higher or lower than the default estimate.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10
+    },
+    "custom": {
+      "description": "Extra agents baseload has no built-in model for. Each one lists the files it always loads and the files it loads on demand.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "always": { "type": "array", "items": { "type": "string" } },
+          "onDemand": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "examples": [{ "gemini": { "label": "Gemini CLI", "always": ["GEMINI.md"], "onDemand": ["**/GEMINI.md"] } }]
+    }
+  }
+}

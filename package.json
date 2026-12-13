@@ -1,0 +1,65 @@
+{
+  "name": "@aijacob/baseload",
+  "version": "0.1.0",
+  "mcpName": "io.github.aijacob/baseload",
+  "description": "Know what every agent session costs before you type a word. Measures the tokens Claude Code, Codex, Cursor and Copilot load from your repo at session start, and gates growth in CI.",
+  "type": "module",
+  "bin": {
+    "baseload": "bin/baseload.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "hooks/",
+    "skills/",
+    "schema/",
+    "docs/",
+    ".claude-plugin/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "agent-skills",
+    "ai-agents",
+    "coding-agent",
+    "context-window",
+    "tokens",
+    "claude-md",
+    "agents-md",
+    "cursor-rules",
+    "copilot-instructions",
+    "codex",
+    "github-action",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol"
+  ],
+  "author": "Athul Iyju Jacob (https://athuliyjujacob.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/baseload.git"
+  },
+  "homepage": "https://github.com/aijacob/baseload#readme",
+  "bugs": {
+    "url": "https://github.com/aijacob/baseload/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
