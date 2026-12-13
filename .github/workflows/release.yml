@@ -50,7 +50,7 @@ jobs:
             # Trusted publishing stages the release. A maintainer approves it
             # with 2FA (npm stage approve, or Staged Packages on npmjs.com),
             # then reruns this workflow to publish it to the MCP Registry.
-            npm stage publish --access public
+            npm stage publish
             echo "::notice title=release::$name@$version is staged on npm. Approve it with 2FA (npm stage list, npm stage approve <id>), then run this workflow again to publish it to the MCP Registry."
             echo "published=staged" >> "$GITHUB_OUTPUT"
           else

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-wordmark-dark.svg">
-    <img src="assets/logo-wordmark-light.svg" alt="baseload" width="380">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aijacob/baseload/main/assets/logo-wordmark-dark.svg">
+    <img src="https://raw.githubusercontent.com/aijacob/baseload/main/assets/logo-wordmark-light.svg" alt="baseload" width="380">
   </picture>
 </p>
 
@@ -12,7 +12,7 @@
   <a href="https://github.com/aijacob/baseload/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/aijacob/baseload/ci.yml?branch=main&label=CI&labelColor=0F1115" alt="CI"></a>
   <a href="https://github.com/marketplace/actions/baseload-agent-context-budget"><img src="https://img.shields.io/badge/Marketplace-baseload-F5A524?logo=github&labelColor=0F1115" alt="GitHub Marketplace"></a>
   <a href="#mcp-server"><img src="https://img.shields.io/badge/MCP-server-F3EEE3?labelColor=0F1115" alt="MCP server"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F3EEE3?labelColor=0F1115" alt="License: MIT"></a>
+  <a href="https://github.com/aijacob/baseload/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-F3EEE3?labelColor=0F1115" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/dependencies-0-F3EEE3?labelColor=0F1115" alt="Zero dependencies">
 </p>
 
@@ -33,7 +33,7 @@ Your coding agent reads your instruction files before it reads your prompt: `CLA
 baseload measures that total for Claude Code, Codex, Cursor and GitHub Copilot, shows which sections weigh the most, and fails the pull request that pushes it over budget. It is a CLI, a GitHub Action, a Claude Code plugin with a skill, and an MCP server, with no dependencies.
 
 <p align="center">
-  <img src="assets/report.png" alt="baseload report: tokens always loaded and loaded on demand for each agent, the files behind the number, the heaviest sections and the findings" width="100%">
+  <img src="https://raw.githubusercontent.com/aijacob/baseload/main/assets/report.png" alt="baseload report: tokens always loaded and loaded on demand for each agent, the files behind the number, the heaviest sections and the findings" width="100%">
 </p>
 
 ## Install
@@ -61,7 +61,7 @@ Each agent loads some files at the start of every session and others only when t
 | **Cursor** | Rules with `alwaysApply: true`, rule descriptions, root `AGENTS.md`, `.cursorrules` | Rules with `globs`, rules the agent pulls in, manual rules |
 | **GitHub Copilot** | `.github/copilot-instructions.md`, instruction files that apply to `**`, root `AGENTS.md` | Path-specific `.instructions.md` files, nested `AGENTS.md` |
 
-The model follows each vendor's documentation, down to the details that change the count: Claude Code stops following imports after four hops and strips block HTML comments, ignores `AGENTS.md` when a `CLAUDE.md` exists, and cuts skill descriptions at 1,536 characters. Codex stops reading at 32 KiB. Every rule and its source is listed in [docs/LOAD-MODEL.md](docs/LOAD-MODEL.md).
+The model follows each vendor's documentation, down to the details that change the count: Claude Code stops following imports after four hops and strips block HTML comments, ignores `AGENTS.md` when a `CLAUDE.md` exists, and cuts skill descriptions at 1,536 characters. Codex stops reading at 32 KiB. Every rule and its source is listed in [docs/LOAD-MODEL.md](https://github.com/aijacob/baseload/blob/main/docs/LOAD-MODEL.md).
 
 For a tool without a built-in model, list its files under [`custom`](#budgets).
 
@@ -184,13 +184,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: aijacob/baseload@v0.1.0
+      - uses: aijacob/baseload@v0.1.1
 ```
 
 The comment, on a pull request that adds a release procedure to `CLAUDE.md`:
 
 <p align="center">
-  <img src="assets/pr-comment.png" alt="baseload pull request comment: Claude Code grew from 671 to 848 always-loaded tokens, 48 over its budget of 800, because CLAUDE.md grew by 151 and a new rule added 26; the baseload check fails" width="100%">
+  <img src="https://raw.githubusercontent.com/aijacob/baseload/main/assets/pr-comment.png" alt="baseload pull request comment: Claude Code grew from 671 to 848 always-loaded tokens, 48 over its budget of 800, because CLAUDE.md grew by 151 and a new rule added 26; the baseload check fails" width="100%">
 </p>
 
 | Input | Default | Meaning |
@@ -257,7 +257,7 @@ The server speaks both the current protocol (2026-07-28, no handshake) and the o
 
 Offline, with a small model fitted against a real tokenizer on real instruction files. On 282 files from nine repositories it was never fitted on, the median error is 2.1%, the 90th percentile 5.5% and the worst file 12.3%. Dividing characters by four scores 11.4%, 25.2% and 36.8% on the same files.
 
-The reference is an OpenAI tokenizer (`o200k_base`). Claude and other models split text differently, so treat absolute numbers as approximate and set `tokenScale` if you know the ratio for your model. Budgets and diffs compare one estimate with another made the same way, so they hold either way. Method, numbers and the script to rerun them: [docs/ESTIMATOR.md](docs/ESTIMATOR.md).
+The reference is an OpenAI tokenizer (`o200k_base`). Claude and other models split text differently, so treat absolute numbers as approximate and set `tokenScale` if you know the ratio for your model. Budgets and diffs compare one estimate with another made the same way, so they hold either way. Method, numbers and the script to rerun them: [docs/ESTIMATOR.md](https://github.com/aijacob/baseload/blob/main/docs/ESTIMATOR.md).
 
 ## What it does not count
 
@@ -291,8 +291,8 @@ Linters such as ctxlint, agnix and AgentLint review instruction files for qualit
 
 ## Contributing
 
-Issues and pull requests are welcome, especially corrections to the load model with a link to the documentation that says so. See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome, especially corrections to the load model with a link to the documentation that says so. See [CONTRIBUTING.md](https://github.com/aijacob/baseload/blob/main/CONTRIBUTING.md). Security reports: [SECURITY.md](https://github.com/aijacob/baseload/blob/main/SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) &copy; 2026 Athul Iyju Jacob
+[MIT](https://github.com/aijacob/baseload/blob/main/LICENSE) &copy; 2026 Athul Iyju Jacob

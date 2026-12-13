@@ -1,6 +1,6 @@
 {
   "name": "@aijacob/baseload",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mcpName": "io.github.aijacob/baseload",
   "description": "Know what every agent session costs before you type a word. Measures the tokens Claude Code, Codex, Cursor and Copilot load from your repo at session start, and gates growth in CI.",
   "type": "module",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- README images, logo and links use full URLs, so they show on npmjs.com as well as GitHub.
+- First release staged through npm trusted publishing.
+
 ## 0.1.0
 
 First release.
